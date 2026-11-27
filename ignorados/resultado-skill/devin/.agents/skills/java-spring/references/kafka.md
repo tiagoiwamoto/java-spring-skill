@@ -16,7 +16,7 @@ Se os dois modos abaixo estiverem disponíveis, selecione pelo contrato do tópi
 
 ## Base extraída de src
 
-No projeto que originou esta skill, as fontes são `src/main/java/br/com/tiagoiwamoto/skill/config/KafkaConfig.java`, `src/main/java/br/com/tiagoiwamoto/skill/adapter/KafkaAdapterOut.java`, `src/main/resources/application.properties` e `pom.xml`. Estes caminhos documentam a origem; a skill distribuída não depende de acesso a esse repositório. Quando disponíveis, releia as fontes para detectar alterações.
+No projeto que originou esta skill, as fontes são `../../../../../../src`, `../../../../../../src`, `../../../../../../src/main/resources/application.properties` e `../../../../../../pom.xml`. Estes caminhos documentam a origem; a skill distribuída não depende de acesso a esse repositório. Quando disponíveis, releia as fontes para detectar alterações.
 
 O projeto usa clientes Apache Kafka nativos, beans Spring em `config` e publicação em `adapter`. O build observado declara `org.apache.kafka:kafka-clients:3.9.0`, `io.confluent:kafka-avro-serializer:7.8.0` e o repositório Maven `https://packages.confluent.io/maven/`. São versões da referência, não indicação de versões atuais: preserve o build existente e valide compatibilidade ao criar outro projeto. Adicione dependências Avro somente quando necessárias.
 

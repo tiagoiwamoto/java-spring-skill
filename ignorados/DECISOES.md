@@ -1,30 +1,30 @@
 # DECISOES — pedidos-kafka
 
 Projeto Maven Java 25 / Spring Boot 4.1.0, pacote `br.com.exemplo.pedidos`, criado nesta
-pasta seguindo a skill `java-spring` (`skill/java-spring.skill/`).
+pasta seguindo a skill `java-spring` (`../skill/java-spring.skill`).
 
 ## Arquivos da skill consultados
 
-- `skill/java-spring.skill/SKILL.md` — fluxo, invariantes (Java 25, Boot 4, Jackson 3
+- `../skill/java-spring.skill/SKILL.md` — fluxo, invariantes (Java 25, Boot 4, Jackson 3
   `tools.jackson`, injeção por construtor, BOMs, falhas explícitas).
-- `skill/java-spring.skill/references/architecture.md` — camadas `config`, `adapter`,
+- `../skill/java-spring.skill/references/architecture.md` — camadas `config`, `adapter`,
   `core/usecase`, `core/error`, `entrypoint/rest` e padrão de `ApiError` +
   `@RestControllerAdvice`.
-- `skill/java-spring.skill/references/dependencies.md` — parent `spring-boot-starter-parent`,
+- `../skill/java-spring.skill/references/dependencies.md` — parent `spring-boot-starter-parent`,
   somente starters exigidos pelo escopo, test starters modulares do Boot 4.
-- `skill/java-spring.skill/references/http.md` — `@RestController`, `@Valid`,
+- `../skill/java-spring.skill/references/http.md` — `@RestController`, `@Valid`,
   normalização de erros.
-- `skill/java-spring.skill/references/kafka.md` — os dois modos de publicação, contrato
+- `../skill/java-spring.skill/references/kafka.md` — os dois modos de publicação, contrato
   do adapter, validações, tratamento de `InterruptedException`/`ExecutionException` e
   requisitos de teste.
 - Fontes de origem da skill (reli antes de substituí-las, conforme "releia as fontes"):
-  `src/main/java/br/com/tiagoiwamoto/skill/config/KafkaConfig.java`,
-  `src/main/java/br/com/tiagoiwamoto/skill/adapter/KafkaAdapterOut.java`,
+  `src`,
+  `src`,
   `src/main/resources/application.properties` e o `pom.xml` anterior.
 - `references/aws-messaging.md` lido e descartado: o pedido proíbe AWS, SQS, SNS e
   consumidor.
 
-Os fontes antigos `br/com/tiagoiwamoto/**` foram removidos de `src/` porque o pedido exige
+Os fontes antigos `br/com/tiagoiwamoto/**` foram removidos de `src` porque o pedido exige
 o projeto diretamente nesta pasta e eles dependem de bibliotecas (AWS, JPA) fora do escopo
 do novo `pom.xml`.
 
@@ -68,7 +68,7 @@ do novo `pom.xml`.
   (mesma versão da referência) e `avro` 1.11.4 (versão transitiva do serializer, alinhada
   com o plugin de codegen). Repositório `https://packages.confluent.io/maven/` mantido.
   Testes com `spring-boot-starter-webmvc-test` (JUnit 6, Mockito, AssertJ, MockMvc).
-- **Maven Wrapper**: `mvnw`, `mvnw.cmd` e `.mvn/wrapper/maven-wrapper.properties`
+- **Maven Wrapper**: `mvnw`, `mvnw.cmd` e `../.mvn/wrapper/maven-wrapper.properties`
   (wrapper 3.3.4, `only-script`, Maven 3.9.16) já presentes na pasta e mantidos.
 
 ## Propriedades exigidas (application.properties, com defaults locais seguros)

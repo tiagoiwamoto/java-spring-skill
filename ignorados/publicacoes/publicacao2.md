@@ -39,7 +39,7 @@ O `SKILL.md` concentra o fluxo principal e as convenções comuns. Já os arquiv
 
 Essa divisão permite direcionar a consulta conforme a tarefa. Assim, uma implementação Kafka precisa das orientações de Kafka, enquanto uma integração HTTP tem sua própria referência.
 
-As referências citam código real deste repositório. O serviço `pedidos-kafka` em `src/` é a base concreta. Nele, `kafka.md` documenta os beans `kafkaPlainTextProducer` e `kafkaSslSchemaRegistryProducer` de `KafkaConfig`. Também documenta o contrato de `KafkaAdapterOut`, as propriedades de `application.properties` e o schema `src/main/avro/pedido-evento.avsc`. Já `http.md` usa `PedidoEventoEntrypoint` e `RestExceptionHandler` como exemplo de erro estruturado. Quando o `src` muda, as referências precisam ser revistas. A skill instalada, porém, não depende de acesso a este repositório.
+As referências citam código real deste repositório. O serviço `pedidos-kafka` em `../src` é a base concreta. Nele, `kafka.md` documenta os beans `kafkaPlainTextProducer` e `kafkaSslSchemaRegistryProducer` de `KafkaConfig`. Também documenta o contrato de `KafkaAdapterOut`, as propriedades de `application.properties` e o schema `../src`. Já `http.md` usa `PedidoEventoEntrypoint` e `RestExceptionHandler` como exemplo de erro estruturado. Quando o `src` muda, as referências precisam ser revistas. A skill instalada, porém, não depende de acesso a este repositório.
 
 Entre as decisões documentadas estão:
 
@@ -92,18 +92,18 @@ execute a validação e documente as decisões e limitações.
 
 As convenções de arquitetura ficam na skill. Desse modo, o prompt concentra o objetivo daquela implementação.
 
-O resultado desse cenário está em `src/` na raiz do repositório. O fluxo vai de `PedidoEventoEntrypoint` a `PedidoEventoUsecase` e `KafkaAdapterOut`. Além disso, há os dois producers configurados em `KafkaConfig`, o schema Avro em `src/main/avro` e testes sem broker. São esses arquivos que `references/kafka.md` e `references/http.md` citam como exemplos concretos.
+O resultado desse cenário está em `../src` na raiz do repositório. O fluxo vai de `PedidoEventoEntrypoint` a `PedidoEventoUsecase` e `KafkaAdapterOut`. Além disso, há os dois producers configurados em `KafkaConfig`, o schema Avro em `../src` e testes sem broker. São esses arquivos que `references/kafka.md` e `references/http.md` citam como exemplos concretos.
 
 ## Os resultados registrados
 
-Os exemplos desenvolvidos com Codex e Devin estão disponíveis em `resultado-skill/codex/` e `resultado-skill/devin/`. Ambos partiram do mesmo cenário de aplicação de pedidos com Kafka, orientado pela skill java-spring.
+Os exemplos desenvolvidos com Codex e Devin estão disponíveis em `../resultado-skill/codex` e `../resultado-skill`. Ambos partiram do mesmo cenário de aplicação de pedidos com Kafka, orientado pela skill java-spring.
 
 Os registros de validação mostram os seguintes resultados:
 
 | Ferramenta | Resultado registrado | Referência da validação |
 | --- | --- | --- |
 | Codex | Validação aprovada, com 15 testes e nenhuma falha, erro ou teste ignorado. | Resumo automatizado de 12/09/2026. |
-| Devin | Build aprovado, com 16 testes e nenhuma falha, erro ou teste ignorado. | `DECISOES.md` do projeto, com validação em 14/09/2026. |
+| Devin | Build aprovado, com 16 testes e nenhuma falha, erro ou teste ignorado. | `../DECISOES.md` do projeto, com validação em 14/09/2026. |
 
 O exemplo do Devin inclui API REST, caso de uso e adapter com os dois modos de publicação Kafka. Além disso, traz schema Avro, configurações externalizadas e Maven Wrapper. Os 16 testes documentados cobrem o adapter, a configuração Kafka, o caso de uso e o controller REST.
 
@@ -167,7 +167,7 @@ A revisão continua necessária. A diferença é que passa a existir uma referê
 
 ## Como instalar a skill no Devin e no Codex
 
-Primeiro, clone ou baixe o repositório da skill em [github.com/tiagoiwamoto/java-spring-skill](https://github.com/tiagoiwamoto/java-spring-skill). Depois, copie o diretório completo `skill/java-spring.skill/` para `.agents/skills/java-spring/` no projeto em que deseja desenvolver. Preserve a pasta `references/`, pois o `SKILL.md` aponta para esses arquivos.
+Primeiro, clone ou baixe o repositório da skill em [github.com/tiagoiwamoto/java-spring-skill](https://github.com/tiagoiwamoto/java-spring-skill). Depois, copie o diretório completo `../../skill/java-spring.skill` para `.agents/skills/java-spring/` no projeto em que deseja desenvolver. Preserve a pasta `references/`, pois o `SKILL.md` aponta para esses arquivos.
 
 Os comandos abaixo são para Bash, em Linux, macOS ou WSL. Execute-os na raiz do projeto destino e ajuste o caminho de origem para o local onde você baixou o repositório:
 

@@ -18,13 +18,13 @@ Se os dois modos abaixo estiverem disponíveis, selecione pelo contrato do tópi
 
 No projeto que originou esta skill, as fontes são:
 
-- `src/main/java/br/com/exemplo/pedidos/config/KafkaConfig.java` — cria os dois producers;
-- `src/main/java/br/com/exemplo/pedidos/adapter/KafkaAdapterOut.java` — adapter de publicação;
-- `src/main/java/br/com/exemplo/pedidos/core/usecase/PedidoEventoUsecase.java` — serializa o evento em JSON e publica como texto;
-- `src/main/java/br/com/exemplo/pedidos/entrypoint/rest/` — `PedidoEventoEntrypoint`, DTOs e `RestExceptionHandler`;
-- `src/main/resources/application.properties` e `pom.xml`;
-- `src/main/avro/pedido-evento.avsc` — schema que gera `br.com.exemplo.pedidos.avro.PedidoEvento` via `avro-maven-plugin`;
-- `src/test/java/br/com/exemplo/pedidos/` — testes de adapter e endpoint sem broker.
+- `../../../ignorados/src` — cria os dois producers;
+- `../../../ignorados/src` — adapter de publicação;
+- `../../../ignorados/src` — serializa o evento em JSON e publica como texto;
+- `../../../ignorados/src` — `PedidoEventoEntrypoint`, DTOs e `RestExceptionHandler`;
+- `../../../ignorados/src` e `../../../ignorados/pom.xml`;
+- `../../../ignorados/src` — schema que gera `br.com.exemplo.pedidos.avro.PedidoEvento` via `avro-maven-plugin`;
+- `../../../ignorados/src` — testes de adapter e endpoint sem broker.
 
 Estes caminhos documentam a origem; a skill distribuída não depende de acesso a esse repositório. Quando disponíveis, releia as fontes para detectar alterações.
 
@@ -51,7 +51,7 @@ As propriedades Kafka ficam em `application.properties`, cada uma delegando a um
 - `kafka.ssl.truststore.password`: obter do ambiente/segredo. A referência usa `changeit` como default local, a senha pública do `cacerts` do JDK; não a replique como credencial de produção.
 - `kafka.ssl.endpoint.identification.algorithm`: `https`; preserve a validação de hostname.
 - `auto.register.schemas=false` e `use.latest.version=true`: mantenha o contrato de schemas previamente registrados. Não habilite registro automático para contornar erro de schema.
-- `Object` na assinatura não torna qualquer POJO serializável em Avro. Use payload compatível com o schema e o serializer, como o registro Avro já adotado pelo projeto — no src, `PedidoEvento` gerado a partir de `src/main/avro/pedido-evento.avsc`; não substitua Avro por JSON.
+- `Object` na assinatura não torna qualquer POJO serializável em Avro. Use payload compatível com o schema e o serializer, como o registro Avro já adotado pelo projeto — no src, `PedidoEvento` gerado a partir de `../../../ignorados/src`; não substitua Avro por JSON.
 
 SSL do broker e segurança do Schema Registry são configurações distintas. Preserve as configurações de cada serviço. Endereços localhost são defaults para execução no host; confira os listeners anunciados quando a aplicação executar em container. Não copie certificados, senhas ou scripts de limpeza do ambiente de exemplo.
 

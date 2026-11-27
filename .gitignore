@@ -1,4 +1,4 @@
-HELP.md
+ignorados/HELP.md
 target/
 .mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
@@ -34,10 +34,11 @@ docker/kafka/certs/*.jks
 docker/kafka/certs/*.p12
 docker/kafka/certs/*.key
 docker/kafka/certs/*.srl
-docker/kafka/certs/server-csr
-docker/kafka/certs/server-cert
+ignorados/docker/kafka/certs/server-csr
+ignorados/docker/kafka/certs/server-cert
 docker/kafka/secrets/*.pwd
 
 ### VS Code ###
 .vscode/
 /.mvn/
+/ignorados/

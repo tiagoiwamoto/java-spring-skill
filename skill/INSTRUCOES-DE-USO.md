@@ -189,7 +189,7 @@ Confira se o agente leu a skill e `references/kafka.md` e se suas conclusões co
 
 ## Testar geração com Codex, Gemini e Devin
 
-O script [testar-geracao-skill.py](../scripts/testar-geracao-skill.py) executa os **CLIs locais** das três ferramentas, em sequência, com o mesmo prompt e uma cópia completa da skill. Requer Linux/macOS ou WSL, Python 3, Java 25 e os CLIs instalados e autenticados. Maven Wrapper pode precisar de rede para baixar Maven e dependências. Devin usa o CLI local, não a API de sessões cloud.
+O script [testar-geracao-skill.py](../ignorados/scripts/testar-geracao-skill.py) executa os **CLIs locais** das três ferramentas, em sequência, com o mesmo prompt e uma cópia completa da skill. Requer Linux/macOS ou WSL, Python 3, Java 25 e os CLIs instalados e autenticados. Maven Wrapper pode precisar de rede para baixar Maven e dependências. Devin usa o CLI local, não a API de sessões cloud.
 
 Na raiz deste repositório:
 
@@ -221,7 +221,7 @@ Cada pasta contém `.agents/skills/java-spring/` e `_teste-skill/` com `prompt.m
 
 O executor verifica arquivos gerados, executa `sh ./mvnw -B -ntp clean test` e exige pelo menos um teste não ignorado, sem falhas, nos relatórios Surefire. Retorna `0` se todos os projetos selecionados passarem; `1` se houver falha de geração/build; `2` para argumentos ou pré-requisitos inválidos; `130` para interrupção. Uma IA que falhar não impede a tentativa da próxima. Timeout encerra o grupo de processos e preserva código parcial e logs.
 
-Passar no Maven não prova aderência completa à skill: revise o código, a cobertura dos testes e `DECISOES.md`, especialmente a configuração Kafka. O executor não trata o texto de sucesso do modelo como prova de validação.
+Passar no Maven não prova aderência completa à skill: revise o código, a cobertura dos testes e `../ignorados/DECISOES.md`, especialmente a configuração Kafka. O executor não trata o texto de sucesso do modelo como prova de validação.
 
 Use `--prompt-file arquivo.md` para trocar o cenário, mantendo o contrato de saída Maven na raiz e testes JUnit/Surefire. `--build-timeout` controla o limite do Maven. `--codex-model`, `--gemini-model` e `--devin-model` permitem escolher modelos disponíveis na sua conta; quando omitidos, valem os padrões dos respectivos CLIs.
 

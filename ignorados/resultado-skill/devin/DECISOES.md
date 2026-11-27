@@ -1,7 +1,7 @@
 # DECISOES — pedidos-kafka
 
 Projeto Maven Java 25 / Spring Boot 4.1.1, pacote `br.com.exemplo.pedidos`, criado nesta
-pasta seguindo a skill `java-spring` (instalada em `.agents/skills/java-spring/`, origem
+pasta seguindo a skill `java-spring` (instalada em `.agents/skills/java-spring`, origem
 `skill/java-spring.skill/` do repositório).
 
 ## Arquivos da skill consultados
@@ -53,7 +53,7 @@ pasta seguindo a skill `java-spring` (instalada em `.agents/skills/java-spring/`
   antes de propagar; em `ExecutionException` a causa original é preservada.
 - **Injeção**: construtores explícitos com `@Qualifier` nos parâmetros do adapter (o
   projeto não usa Lombok, então não há dependência de propagação de anotações de campo).
-- **Registro Avro compatível**: `src/main/avro/pedido-evento.avsc` gera
+- **Registro Avro compatível**: `../../src/main/avro/pedido-evento.avsc` gera
   `br.com.exemplo.pedidos.avro.PedidoEvento` (`SpecificRecord`) via `avro-maven-plugin`
   com `stringType=String`. O use case `publicarComoAvro` constrói o registro pelo builder
   gerado. O modo Avro exige o schema previamente registrado no Schema Registry
@@ -65,7 +65,7 @@ pasta seguindo a skill `java-spring` (instalada em `.agents/skills/java-spring/`
   `https://packages.confluent.io/maven/` declarado porque o serializer Confluent não está
   no Maven Central. Testes com `spring-boot-starter-webmvc-test` (JUnit, Mockito, AssertJ,
   MockMvc, slice `@WebMvcTest`).
-- **Maven Wrapper**: `mvnw`, `mvnw.cmd` e `.mvn/wrapper/maven-wrapper.properties`
+- **Maven Wrapper**: `mvnw`, `mvnw.cmd` e `../../../.mvn/wrapper/maven-wrapper.properties`
   (wrapper 3.3.4, `only-script`, Maven 3.9.16).
 
 ## Propriedades exigidas (application.properties, com defaults locais seguros)

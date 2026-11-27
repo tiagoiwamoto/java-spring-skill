@@ -85,7 +85,7 @@ services:
 
   app:
     build:
-      context: .
+      context: ..
       dockerfile: docker/app/Dockerfile
     container_name: skill-app
     depends_on:
@@ -120,7 +120,7 @@ services:
 
   tester:
     build:
-      context: .
+      context: ..
       dockerfile: docker/test/Dockerfile
     container_name: skill-tester
     profiles:

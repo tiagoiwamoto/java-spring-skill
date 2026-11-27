@@ -29,7 +29,7 @@ A inspeção inicial encontrou apenas diretórios de metadados e `_teste-skill`;
 
 ## Configurações
 
-`src/main/resources/application.properties` centraliza os defaults locais e aliases de ambiente. Ambos os beans são criados no startup; configure o SSL também quando usar apenas o endpoint REST. Não há credenciais embutidas.
+`../../src/main/resources/application.properties` centraliza os defaults locais e aliases de ambiente. Ambos os beans são criados no startup; configure o SSL também quando usar apenas o endpoint REST. Não há credenciais embutidas.
 
 | Propriedade | Default/requisito |
 | --- | --- |
@@ -52,7 +52,7 @@ Broker: `kafka.ssl.truststore.type`, `kafka.ssl.keystore.location`, `.keystore.p
 
 ## Wrapper e validação
 
-Incluídos `mvnw` executável, `mvnw.cmd`, `.mvn/wrapper/maven-wrapper.properties` e bootstrap PowerShell. É um bootstrap local no formato only-script, não uma cópia dos scripts oficiais: o download oficial foi tentado e falhou por DNS. Não necessita JAR de wrapper. Fixa Maven 3.9.11, baixa ZIP e verifica SHA-512 publicado no mesmo repositório antes de extrair. POSIX exige curl, unzip, sha512sum e Java; Windows exige PowerShell e Java. Distribuição e cache Maven ficam em `.mvn/distributions/`, dentro deste diretório. Windows não foi validado.
+Incluídos `mvnw` executável, `mvnw.cmd`, `../../../.mvn/wrapper/maven-wrapper.properties` e bootstrap PowerShell. É um bootstrap local no formato only-script, não uma cópia dos scripts oficiais: o download oficial foi tentado e falhou por DNS. Não necessita JAR de wrapper. Fixa Maven 3.9.11, baixa ZIP e verifica SHA-512 publicado no mesmo repositório antes de extrair. POSIX exige curl, unzip, sha512sum e Java; Windows exige PowerShell e Java. Distribuição e cache Maven ficam em `.mvn/distributions/`, dentro deste diretório. Windows não foi validado.
 
 Comandos executados:
 
