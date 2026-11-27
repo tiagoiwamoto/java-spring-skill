@@ -16,11 +16,21 @@ Se os dois modos abaixo estiverem disponíveis, selecione pelo contrato do tópi
 
 ## Base extraída de src
 
-No projeto que originou esta skill, as fontes são `src/main/java/br/com/tiagoiwamoto/skill/config/KafkaConfig.java`, `src/main/java/br/com/tiagoiwamoto/skill/adapter/KafkaAdapterOut.java`, `src/main/resources/application.properties` e `pom.xml`. Estes caminhos documentam a origem; a skill distribuída não depende de acesso a esse repositório. Quando disponíveis, releia as fontes para detectar alterações.
+No projeto que originou esta skill, as fontes são:
 
-O projeto usa clientes Apache Kafka nativos, beans Spring em `config` e publicação em `adapter`. O build observado declara `org.apache.kafka:kafka-clients:3.9.0`, `io.confluent:kafka-avro-serializer:7.8.0` e o repositório Maven `https://packages.confluent.io/maven/`. São versões da referência, não indicação de versões atuais: preserve o build existente e valide compatibilidade ao criar outro projeto. Adicione dependências Avro somente quando necessárias.
+- `src/main/java/br/com/exemplo/pedidos/config/KafkaConfig.java` — cria os dois producers;
+- `src/main/java/br/com/exemplo/pedidos/adapter/KafkaAdapterOut.java` — adapter de publicação;
+- `src/main/java/br/com/exemplo/pedidos/core/usecase/PedidoEventoUsecase.java` — serializa o evento em JSON e publica como texto;
+- `src/main/java/br/com/exemplo/pedidos/entrypoint/rest/` — `PedidoEventoEntrypoint`, DTOs e `RestExceptionHandler`;
+- `src/main/resources/application.properties` e `pom.xml`;
+- `src/main/avro/pedido-evento.avsc` — schema que gera `br.com.exemplo.pedidos.avro.PedidoEvento` via `avro-maven-plugin`;
+- `src/test/java/br/com/exemplo/pedidos/` — testes de adapter e endpoint sem broker.
 
-As propriedades Kafka estão nos defaults de `@Value` em `KafkaConfig`, não no `application.properties` atual. Preserve seus nomes ao externalizá-las.
+Estes caminhos documentam a origem; a skill distribuída não depende de acesso a esse repositório. Quando disponíveis, releia as fontes para detectar alterações.
+
+O projeto usa clientes Apache Kafka nativos, beans Spring em `config` e publicação em `adapter`. O build usa `spring-boot-starter-parent`, obtém `kafka-clients` do BOM do Spring Boot sem versão fixa e declara `io.confluent:kafka-avro-serializer:7.8.0`, `org.apache.avro:avro:1.11.4` e o repositório Maven `https://packages.confluent.io/maven/`. São versões da referência, não indicação de versões atuais: preserve o build existente e valide compatibilidade ao criar outro projeto. Adicione dependências Avro somente quando necessárias.
+
+As propriedades Kafka ficam em `application.properties`, cada uma delegando a uma variável de ambiente com default local, e `KafkaConfig` repete esses defaults em `@Value`. Preserve seus nomes ao externalizá-las.
 
 ### Publicação de texto
 
@@ -38,10 +48,10 @@ As propriedades Kafka estão nos defaults de `@Value` em `KafkaConfig`, não no 
 - `kafka.ssl.schema.registry.url`: default local `http://localhost:8081`, mapeado para `schema.registry.url`.
 - `kafka.ssl.acks`: `all`; `kafka.ssl.retries`: `3`.
 - `kafka.ssl.truststore.location`: quando ausente ou em branco, a referência resolve `${java.home}/lib/security/cacerts` em Java.
-- `kafka.ssl.truststore.password`: obter do ambiente/segredo. A referência tem um default local de senha; não o replique como credencial de produção.
+- `kafka.ssl.truststore.password`: obter do ambiente/segredo. A referência usa `changeit` como default local, a senha pública do `cacerts` do JDK; não a replique como credencial de produção.
 - `kafka.ssl.endpoint.identification.algorithm`: `https`; preserve a validação de hostname.
 - `auto.register.schemas=false` e `use.latest.version=true`: mantenha o contrato de schemas previamente registrados. Não habilite registro automático para contornar erro de schema.
-- `Object` na assinatura não torna qualquer POJO serializável em Avro. Use payload compatível com o schema e o serializer, como o registro Avro já adotado pelo projeto; não substitua Avro por JSON.
+- `Object` na assinatura não torna qualquer POJO serializável em Avro. Use payload compatível com o schema e o serializer, como o registro Avro já adotado pelo projeto — no src, `PedidoEvento` gerado a partir de `src/main/avro/pedido-evento.avsc`; não substitua Avro por JSON.
 
 SSL do broker e segurança do Schema Registry são configurações distintas. Preserve as configurações de cada serviço. Endereços localhost são defaults para execução no host; confira os listeners anunciados quando a aplicação executar em container. Não copie certificados, senhas ou scripts de limpeza do ambiente de exemplo.
 
@@ -62,9 +72,11 @@ Em `InterruptedException`, restaure a interrupção com `Thread.currentThread().
 
 Injete producers por construtor, com qualifiers explícitos nos parâmetros quando houver ambiguidade; não dependa da propagação de anotações de campo pelo Lombok sem verificar a configuração. Reutilize os beans, sem criar producer por mensagem, e preserve o fechamento no ciclo de vida da aplicação.
 
+No src, `PedidoEventoUsecase` serializa `PedidoEventoRequest` com o `ObjectMapper` do Boot e chama `publishPlainText(topic, request.pedidoId(), json)`, com o tópico externalizado em `pedidos.kafka.topic.eventos`. `PedidoEventoEntrypoint` expõe `POST /pedidos/eventos` e responde `202` com tópico, partição e offset do `RecordMetadata`.
+
 ## Consumo: limite da referência
 
-**O src de origem não contém consumidor Kafka nem configuração de grupo, polling, commit ou retry de consumo.** `ClientSqsConsumer` é SQS e não comprova um padrão Kafka. Não apresente `@KafkaListener`, confirmação manual, DLT ou qualquer configuração de consumer como implementação já existente nessa base.
+**O src de origem não contém consumidor Kafka nem configuração de grupo, polling, commit ou retry de consumo; também não há listener de outra mensageria que sirva de padrão.** Não apresente `@KafkaListener`, confirmação manual, DLT ou qualquer configuração de consumer como implementação já existente nessa base.
 
 Se o projeto alvo tiver consumidor Kafka, siga sua biblioteca, desserialização, tratamento de erros, concorrência e política de confirmação. Coloque adaptação de entrada em `entrypoint/kafka` quando compatível com a estrutura existente e delegue regras a `core/usecase`.
 

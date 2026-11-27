@@ -1,5 +1,7 @@
 # SNS e SQS com AWS SDK v2
 
+Estas convenções não têm implementação no `src` de referência, que cobre apenas REST e Kafka; aplique-as quando o escopo incluir SNS ou SQS.
+
 ## Clientes
 
 - Crie `SnsClient` e `SqsClient` como beans.

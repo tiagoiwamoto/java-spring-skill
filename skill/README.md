@@ -4,18 +4,21 @@ Esta pasta contém a skill `java-spring`, criada no formato aberto Agent Skills 
 
 Para instalar e usar no GitHub Copilot, Devin, Claude Code, Gemini CLI ou Codex, consulte o [guia de instruções de uso](INSTRUCOES-DE-USO.md), com comandos e exemplos de tarefas Kafka.
 
-A skill define padrões para:
+A skill cobre criação, evolução, revisão, organização e migração de projetos, e define padrões para:
 
 - Java 25, Spring Boot 4 e Jackson 3;
 - arquitetura com `entrypoint`, `core`, `adapter` e `config`;
 - records, Bean Validation, MapStruct e injeção por construtor;
+- logging, rastreamento e propagação de contexto;
+- resiliência: virtual threads, retry com backoff e jitter, circuit breaker e execução paralela de chamadas HTTP;
 - APIs REST e clientes HTTP;
 - Spring Cloud AWS 4;
 - publicação SNS e SQS standard ou FIFO;
 - Kafka seguindo as configurações e o modo existente: texto ou SSL com Avro e Schema Registry;
 - inspeção obrigatória de producers e consumers antes de implementar Kafka, distinguindo padrões existentes de decisões novas;
-- retry com exponential backoff, full jitter e throttling;
-- testes e validação com Maven Wrapper.
+- migração de projetos existentes em etapas compiláveis e reversíveis, com baseline de testes;
+- testes unitários com JUnit 5 e Mockito, testes de carga com JMeter e validação com Maven Wrapper;
+- Docker multi-stage, certificados CA e limites de CPU, memória e JVM.
 
 ## Estrutura atual
 
@@ -29,7 +32,8 @@ skill/
         ├── aws-messaging.md
         ├── dependencies.md
         ├── http.md
-        └── kafka.md
+        ├── kafka.md
+        └── migration.md
 ```
 
 O nome reconhecido pelos agentes vem do campo `name: java-spring` no frontmatter do `SKILL.md`.

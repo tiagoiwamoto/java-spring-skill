@@ -7,6 +7,8 @@
 - Normalize erros com `@RestControllerAdvice`.
 - Não exponha diretamente entidades JPA.
 
+No `src` de referência, `PedidoEventoEntrypoint` expõe `POST /pedidos/eventos` com `@Valid` sobre um record e devolve `202` com os dados do `RecordMetadata`; `RestExceptionHandler` produz `ApiError` — 400 para validação e argumentos inválidos, 502 para `KafkaPublishException` e 500 para `PedidoEventoSerializationException`.
+
 ## Saída HTTP
 
 Para Spring Boot 4, prefira `RestClient` e HTTP interfaces quando o contrato externo for estável:

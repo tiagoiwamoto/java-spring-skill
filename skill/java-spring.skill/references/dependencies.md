@@ -42,6 +42,6 @@ Inclua Maven Wrapper. Separe dependências de teste e use os starters de teste m
 ./mvnw test
 ```
 
-Não adicione H2, devtools, Lambda, SNS, SQS, JPA ou OTLP apenas porque aparecem no projeto de referência; cada dependência deve servir a um requisito.
+Não adicione H2, devtools, Lambda, SNS, SQS, JPA ou OTLP apenas porque aparecem nas convenções da skill; cada dependência deve servir a um requisito.
 
-Para Kafka, leia [kafka.md](kafka.md). A base usa `kafka-clients` diretamente e o serializer Confluent para Avro; preserve a biblioteca do projeto alvo e inclua o serializer e seu repositório somente quando o modo exigir.
+Para Kafka, leia [kafka.md](kafka.md). A base usa `kafka-clients` diretamente, com versão gerenciada pelo BOM do Boot, o serializer Confluent para Avro e `avro-maven-plugin` gerando registros a partir de `src/main/avro`; preserve a biblioteca do projeto alvo e inclua o serializer e seu repositório somente quando o modo exigir.

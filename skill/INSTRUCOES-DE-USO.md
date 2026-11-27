@@ -174,7 +174,8 @@ java-spring/
     ├── aws-messaging.md
     ├── dependencies.md
     ├── http.md
-    └── kafka.md
+    ├── kafka.md
+    └── migration.md
 ```
 
 Faça primeiro um pedido de inspeção, sem alterações:
